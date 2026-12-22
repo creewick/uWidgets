@@ -25,6 +25,7 @@ public class App : Application
             .AddSingleton<ILocaleService, LocaleService>()
             .AddSingleton<IGridService<Widget>, GridService>()
             .AddSingleton<IWidgetFactory<Window, UserControl>, WidgetFactory>()
+            .AddSingleton<ISyncService, SyncService>()
             .AddSingleton<Settings, Settings>()
             .AddSingleton<UpdateService, UpdateService>()
             .BuildServiceProvider();

@@ -257,4 +257,43 @@
     <data name="Settings_Appearance_OpacityLevel_Subtitle" xml:space="preserve">
         <value>Уровень прозрачности фона виджетов</value>
     </data>
+    <data name="Settings_Sync" xml:space="preserve">
+        <value>Синхронизация</value>
+    </data>
+    <data name="Settings_Sync_Title" xml:space="preserve">
+        <value>Синхронизация с iCloud</value>
+    </data>
+    <data name="Settings_Sync_Subtitle" xml:space="preserve">
+        <value>Храните виджеты, заметки и настройки в iCloud Drive, чтобы они синхронизировались на всех ваших устройствах.</value>
+    </data>
+    <data name="Settings_Sync_Provider_Title" xml:space="preserve">
+        <value>Способ синхронизации</value>
+    </data>
+    <data name="Settings_Sync_Provider_Subtitle" xml:space="preserve">
+        <value>Выберите, куда синхронизировать данные.</value>
+    </data>
+    <data name="Settings_Sync_Provider_iCloud" xml:space="preserve">
+        <value>iCloud Drive</value>
+    </data>
+    <data name="Settings_Sync_Provider_Folder" xml:space="preserve">
+        <value>Своя папка</value>
+    </data>
+    <data name="Settings_Sync_Path_Title" xml:space="preserve">
+        <value>Папка синхронизации</value>
+    </data>
+    <data name="Settings_Sync_Path_Subtitle" xml:space="preserve">
+        <value>Папка iCloud Drive (или другая), в которой хранятся данные uWidgets.</value>
+    </data>
+    <data name="Settings_Sync_Browse" xml:space="preserve">
+        <value>Обзор</value>
+    </data>
+    <data name="Settings_Sync_Now" xml:space="preserve">
+        <value>Синхронизировать сейчас</value>
+    </data>
+    <data name="Settings_Sync_NotAvailable" xml:space="preserve">
+        <value>iCloud Drive не найден на этом ПК. Установите iCloud для Windows или выберите свою папку.</value>
+    </data>
+    <data name="Settings_Sync_Restart" xml:space="preserve">
+        <value>Изменения вступят в силу после перезапуска uWidgets.</value>
+    </data>
 </root>

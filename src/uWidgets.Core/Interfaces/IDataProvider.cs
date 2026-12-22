@@ -1,4 +1,4 @@
-﻿namespace uWidgets.Core.Interfaces;
+namespace uWidgets.Core.Interfaces;
 
 /// <summary>
 /// Service for reading and writing data.
@@ -27,6 +27,12 @@ public interface IDataProvider<T>
     /// Event that is raised after the data is changed.
     /// </summary>
     public event DataChangedEvent<T> DataChanged;
+
+    /// <summary>
+    /// Write the current in-memory data to disk without raising change events.
+    /// Used to make sure the sync client picks up the latest state.
+    /// </summary>
+    public void Flush();
 }
 
 /// <summary>

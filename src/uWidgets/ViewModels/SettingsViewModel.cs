@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -12,7 +12,7 @@ using uWidgets.Views.Pages;
 namespace uWidgets.ViewModels;
 
 public class SettingsViewModel(IAppSettingsProvider appSettingsProvider, IAssemblyProvider assemblyProvider, 
-    ILayoutProvider layoutProvider, IWidgetFactory<Window, UserControl> widgetFactory) : ReactiveObject
+    ILayoutProvider layoutProvider, IWidgetFactory<Window, UserControl> widgetFactory, ISyncService syncService) : ReactiveObject
 {
     private UserControl? currentPage;
     public UserControl? CurrentPage
@@ -35,6 +35,7 @@ public class SettingsViewModel(IAppSettingsProvider appSettingsProvider, IAssemb
         new PageViewModel(typeof(General), GetIcon(nameof(General)), Locale.Settings_General),
         new PageViewModel(typeof(Appearance), GetIcon(nameof(Appearance)), Locale.Settings_Appearance),
         new PageViewModel(typeof(Advanced), GetIcon(nameof(Advanced)), Locale.Settings_Advanced),
+        new PageViewModel(typeof(Sync), GetIcon("Apple"), Locale.Settings_Sync),
         new PageViewModel(typeof(About), GetIcon(nameof(About)),  Locale.Settings_About),
         new PageViewModel(null, null, null)
     ];
@@ -57,9 +58,17 @@ public class SettingsViewModel(IAppSettingsProvider appSettingsProvider, IAssemb
     public void SetCurrentPage(PageViewModel? value)
     {
         if (value?.Type == null) return;
-        CurrentPage = value.AssemblyInfo == null
-            ? (UserControl?)Activator.CreateInstance(value.Type, appSettingsProvider)
-            : new Gallery(appSettingsProvider, layoutProvider, assemblyProvider, value.AssemblyInfo, widgetFactory);
+
+        if (value.Type == typeof(Sync))
+        {
+            CurrentPage = new Sync(appSettingsProvider, syncService);
+        }
+        else
+        {
+            CurrentPage = value.AssemblyInfo == null
+                ? (UserControl?)Activator.CreateInstance(value.Type, appSettingsProvider)
+                : new Gallery(appSettingsProvider, layoutProvider, assemblyProvider, value.AssemblyInfo, widgetFactory);
+        }
         CurrentPageTitle = value?.Text;
     }
 }

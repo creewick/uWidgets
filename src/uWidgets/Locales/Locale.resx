@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 
 <root>
     <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
@@ -263,5 +263,44 @@
     </data>
     <data name="Settings_Appearance_OpacityLevel_Subtitle" xml:space="preserve">
         <value>Opacity level of widget's background</value>
+    </data>
+    <data name="Settings_Sync" xml:space="preserve">
+        <value>Sync</value>
+    </data>
+    <data name="Settings_Sync_Title" xml:space="preserve">
+        <value>Sync with iCloud</value>
+    </data>
+    <data name="Settings_Sync_Subtitle" xml:space="preserve">
+        <value>Store your widgets, notes and settings in iCloud Drive so they stay in sync across your devices.</value>
+    </data>
+    <data name="Settings_Sync_Provider_Title" xml:space="preserve">
+        <value>Sync provider</value>
+    </data>
+    <data name="Settings_Sync_Provider_Subtitle" xml:space="preserve">
+        <value>Choose where your data is synchronized.</value>
+    </data>
+    <data name="Settings_Sync_Provider_iCloud" xml:space="preserve">
+        <value>iCloud Drive</value>
+    </data>
+    <data name="Settings_Sync_Provider_Folder" xml:space="preserve">
+        <value>Custom folder</value>
+    </data>
+    <data name="Settings_Sync_Path_Title" xml:space="preserve">
+        <value>Sync folder</value>
+    </data>
+    <data name="Settings_Sync_Path_Subtitle" xml:space="preserve">
+        <value>The iCloud Drive (or custom) folder that stores uWidgets data.</value>
+    </data>
+    <data name="Settings_Sync_Browse" xml:space="preserve">
+        <value>Browse</value>
+    </data>
+    <data name="Settings_Sync_Now" xml:space="preserve">
+        <value>Sync now</value>
+    </data>
+    <data name="Settings_Sync_NotAvailable" xml:space="preserve">
+        <value>iCloud Drive wasn't found on this PC. Install iCloud for Windows or pick a custom folder.</value>
+    </data>
+    <data name="Settings_Sync_Restart" xml:space="preserve">
+        <value>Turning sync on or off takes effect after you restart uWidgets.</value>
     </data>
 </root>

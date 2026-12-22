@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using uWidgets.Core.Interfaces;
 
 namespace uWidgets.Core.Services;
@@ -32,5 +32,13 @@ public class JsonParser<T>(string filePath) : IDataProvider<T>
         
         File.WriteAllText(filePath, json);
         DataChanged?.Invoke(this, oldData, newData);
+    }
+
+    /// <inheritdoc />
+    public void Flush()
+    {
+        if (data == null) return;
+        var json = JsonSerializer.Serialize(data);
+        File.WriteAllText(filePath, json);
     }
 }

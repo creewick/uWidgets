@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Threading;
 using Avalonia;
@@ -15,10 +15,10 @@ public partial class Settings : Window
 {
     private readonly SettingsViewModel viewModel;
 
-    public Settings(IAppSettingsProvider appSettingsProvider, IAssemblyProvider assemblyProvider, 
-        ILayoutProvider layoutProvider, IWidgetFactory<Window, UserControl> widgetFactory)
+    public Settings(IAppSettingsProvider appSettingsProvider, IAssemblyProvider assemblyProvider,
+        ILayoutProvider layoutProvider, IWidgetFactory<Window, UserControl> widgetFactory, ISyncService syncService)
     {
-        viewModel = new SettingsViewModel(appSettingsProvider, assemblyProvider, layoutProvider, widgetFactory);
+        viewModel = new SettingsViewModel(appSettingsProvider, assemblyProvider, layoutProvider, widgetFactory, syncService);
         DataContext = viewModel;
         Resized += OnResized;
         KeyDown += OnKeyDown;
@@ -27,7 +27,13 @@ public partial class Settings : Window
         ListBox.SelectedItem = SettingsViewModel.MenuItems[1];
     }
     
-    private void Restart(object? sender, RoutedEventArgs e)
+    private void Restart(object? sender, RoutedEventArgs e) => RestartApplication();
+
+    /// <summary>
+    /// Relaunch the application (with the settings window open) and shut down the current instance.
+    /// Used after changes that only take effect on startup, such as enabling iCloud sync.
+    /// </summary>
+    public void RestartApplication()
     {
         var executablePath = Process.GetCurrentProcess().MainModule?.FileName;
         if (executablePath == null) return;

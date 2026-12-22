@@ -1,4 +1,4 @@
-﻿using uWidgets.Core.Interfaces;
+using uWidgets.Core.Interfaces;
 using uWidgets.Core.Models;
 
 namespace uWidgets.Core.Services;
@@ -38,4 +38,7 @@ public class WidgetLayoutProvider(ILayoutProvider layoutProvider, WidgetLayout w
         layout.Remove(widgetLayout);
         layoutProvider.Save(layout);
     }
+
+    /// <inheritdoc />
+    public void Flush() { }
 }

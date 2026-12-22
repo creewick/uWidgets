@@ -120,6 +120,10 @@ You can change the grid cell **size** and **margin** between widgets, or disable
   <br/><br/><b>German</b>
 </kbd>
 
+### Sync
+
+Keep your widgets, notes and settings in **iCloud Drive** (or any synced folder such as OneDrive or Dropbox) and access them on all your devices. Enable it from **Settings → Sync** — uWidgets stores its data files in the synced folder and applies the change after a restart.
+
 #### Coming soon
 
 <kbd align="center">
